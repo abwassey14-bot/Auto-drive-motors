@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - AutoDrive Motors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar solid" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">🚗</div>
+                <h2>AutoDrive Motors</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="cars.html" class="nav-link">Cars</a></li>
+                <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+                <li class="nav-item"><a href="offers.html" class="nav-link">Offers</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1 id="car-title">Car Details</h1>
+            <p id="car-subtitle">Loading car information...</p>
+        </div>
+    </section>
+
+    <section class="car-details-page">
+        <div class="container">
+            <div class="car-details-grid" id="car-details-root">
+                <!-- Populated by script.js on load -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to get the latest car launches and offers.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" id="newsletter-email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-section">
+                    <h3>AutoDrive Motors</h3>
+                    <p>Driving innovation since 2020</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="cars.html">Cars</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="offers.html">Offers</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@autodrivemotors.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Auto Street, Car City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoDrive Motors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search)
+        const id = Number.parseInt(params.get('id'))
+        const root = document.getElementById('car-details-root')
+        const title = document.getElementById('car-title')
+        const subtitle = document.getElementById('car-subtitle')
+        if (!Number.isFinite(id)) {
+          title.textContent = 'Car Not Found'
+          subtitle.textContent = 'Invalid car id.'
+          root.innerHTML = '<p>Invalid car id.</p>'
+          return
+        }
+        const car = carsData.find(c => c.id === id)
+        if (!car) {
+          title.textContent = 'Car Not Found'
+          subtitle.textContent = 'We could not find this car.'
+          root.innerHTML = '<p>We could not find this car.</p>'
+          return
+        }
+        title.textContent = car.name
+        subtitle.textContent = car.category.toUpperCase()
+        root.innerHTML = `
+          <div class="car-details-media">
+            <img src="${car.image}" alt="${car.name}" class="car-image" loading="lazy">
+            <video class="car-video" controls preload="metadata" poster="${(car.video ? 'images/' + car.video.split('/').pop().split('.')[0] + '.jpg' : 'images/image4.jpg')}">
+              <source src="${car.video}" type="video/mp4">
+            </video>
+          </div>
+          <div class="car-details-info">
+            <div class="price-section">
+              <span class="price">${car.price}</span>
+              <span class="category">${car.category.toUpperCase()}</span>
+            </div>
+            <p class="description">${car.description}</p>
+            <div class="features-grid">
+              <h4>Key Features</h4>
+              ${car.features.map(f => `<div class=\"feature-item\"><i class=\"fas fa-check\"></i>${f}</div>`).join('')}
+            </div>
+            <div class="specs-grid">
+              <h4>Specifications</h4>
+              ${Object.entries(car.specs).map(([k,v]) => `
+                <div class=\"spec-row\">
+                  <span>${k.replace(/\b\w/g, c => c.toUpperCase())}:</span>
+                  <span>${v}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="details-actions">
+              <a class="book-test-drive book-now-btn primary" href="contact.html#testdrive-form">
+                <i class="fas fa-calendar-alt"></i>
+                Book a Test Drive
+              </a>
+              <a class="download-brochure details-btn secondary" href="pdfs/autodrive-brochure.pdf" download>
+                <i class="fas fa-file-download"></i>
+                Download Brochure
+              </a>
+            </div>
+          </div>
+        `
+      })
+    </script>
+</body>
+</html>
+
+
+
+
